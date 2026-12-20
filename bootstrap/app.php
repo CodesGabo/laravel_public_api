@@ -9,6 +9,7 @@ use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Middleware\ThrottleRequests;
+use Illuminate\Validation\ValidationException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -44,5 +45,15 @@ return Application::configure(basePath: dirname(__DIR__))
                 'too many requsts',
                 429
             );
+        });
+        
+        // Capture validation error(ValidationException)
+        $exceptions->render(function(ValidationException $e, Request $request){
+            if($request->is('api/*')){
+                return ApiResponse::error(
+                    code:422,
+                    errors: $e->errors()
+                );
+            }
         });
     })->create();
