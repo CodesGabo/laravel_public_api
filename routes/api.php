@@ -2,8 +2,12 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/status', function () {
+Route::prefix('v1')->group(function () {
+    require base_path('routes/api_v1.php');
+});
+
+Route::fallback(function(){
     return response()->json([
-        'status' =>  'api is runing'
-    ]);
+        'message' => 'Endpoint not found'
+    ], 404);
 });
