@@ -1,5 +1,6 @@
 <?php
 
+use App\Services\ApiResponse;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -7,7 +8,5 @@ Route::prefix('v1')->group(function () {
 });
 
 Route::fallback(function(){
-    return response()->json([
-        'message' => 'Endpoint not found'
-    ], 404);
+    return ApiResponse::error('endpoint not found',404);
 });
